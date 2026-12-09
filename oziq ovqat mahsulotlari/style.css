@@ -1,0 +1,423 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f5;
+    color: #1f2937;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background-color: #14532d;
+    color: #fff;
+    padding: 18px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #4ade80;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.search-box input {
+    padding: 10px 16px;
+    width: 260px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.btn-cart {
+    padding: 10px 16px;
+    background-color: #f59e0b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cart:hover {
+    background-color: #d97706;
+}
+
+.btn-login {
+    padding: 10px 20px;
+    background-color: #22c55e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #16a34a;
+}
+
+.user-greeting {
+    background: #166534;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #bbf7d0;
+    font-weight: 600;
+}
+
+/* Filter tugmalari */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 25px auto;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 18px;
+    border: 1px solid #d1d5db;
+    background-color: #fff;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #16a34a;
+    color: #fff;
+    border-color: #16a34a;
+}
+
+/* Mahsulotlar Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    color: #9ca3af;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+
+.fav-btn.liked {
+    color: #ef4444;
+}
+
+.product-info {
+    padding: 16px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-category {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #6b7280;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.product-title {
+    font-size: 18px;
+    margin: 5px 0;
+    color: #111827;
+}
+
+.product-unit {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 14px;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 12px;
+}
+
+.product-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+.btn-add {
+    padding: 8px 13px;
+    background-color: #14532d;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-add:hover {
+    background-color: #16a34a;
+}
+
+.no-result {
+    text-align: center;
+    font-size: 18px;
+    color: #6b7280;
+    margin: 40px 0;
+}
+
+/* Modal umumiy, Savatcha va Login */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    max-width: 480px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 25px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.login-box {
+    max-width: 400px;
+}
+
+.login-desc {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #4b5563;
+}
+
+.cart-list {
+    list-style: none;
+    margin: 15px 0;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.cart-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.cart-list li:last-child {
+    border-bottom: none;
+}
+
+.remove-item {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.cart-total {
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-align: right;
+    color: #14532d;
+}
+
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.order-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.order-form input {
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 14px;
+}
+
+.btn-primary {
+    padding: 12px;
+    background-color: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.btn-primary:hover {
+    background-color: #15803d;
+}
+
+/* Murojaat uchun va Footer */
+.footer {
+    background: #14532d;
+    color: #e5e7eb;
+    padding: 35px 0 20px;
+    margin-top: 50px;
+}
+
+.contact-section {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #166534;
+}
+
+.contact-section h3 {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.contact-section p {
+    color: #bbf7d0;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.phone-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.phone-link {
+    display: inline-block;
+    background: #166534;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.phone-link:hover {
+    background: #22c55e;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 18px;
+    color: #bbf7d0;
+    font-size: 14px;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMarket — Oziq-ovqat Onlayn Do‘koni</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sarlavha, qidiruv, savatcha va kirish tugmasi -->
+    <header class="header">
+        <div class="container header-content">
+            <h1 class="logo">Fresh<span>Market</span></h1>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Mahsulot nomini qidiring...">
+                </div>
+                <button id="openCartBtn" class="btn-cart">Savatcha (<span id="cartCount">0</span>)</button>
+                <button id="openLoginBtn" class="btn-login">Kirish</button>
+                <span id="userGreeting" class="user-greeting" style="display: none;"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filtrlash tugmalari -->
+    <section class="filters container">
+        <button class="filter-btn active" data-category="all">Barchasi (50)</button>
+        <button class="filter-btn" data-category="fruits">Meva va sabzavotlar</button>
+        <button class="filter-btn" data-category="dairy">Sut mahsulotlari</button>
+        <button class="filter-btn" data-category="drinks">Ichimliklar</button>
+        <button class="filter-btn" data-category="bakery">Non va pishiriqlar</button>
+        <button class="filter-btn" data-category="meat">Go‘sht va tuxum</button>
+        <button class="filter-btn" data-category="grocery">Oziq-ovqat va shirinlik</button>
+    </section>
+
+    <!-- Mahsulotlar katalogi -->
+    <main class="container">
+        <div class="product-grid" id="productGrid">
+            <!-- 50 ta mahsulot JavaScript orqali avtomatik yuklanadi -->
+        </div>
+        <p id="noResult" class="no-result" style="display: none;">So‘rovingiz bo‘yicha mahsulot topilmadi.</p>
+    </main>
+
+    <!-- Savatcha va Buyurtma berish oynasi (Modal) -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeCartModal">&times;</span>
+            <h2>Savatchangiz</h2>
+            <ul class="cart-list" id="cartList"></ul>
+            <p class="cart-total">Jami summa: <strong id="cartTotal">0 so‘m</strong></p>
+            
+            <form id="orderForm" class="order-form">
+                <h3>Yetkazib berish uchun ma’lumotlar</h3>
+                <input type="text" id="userName" placeholder="Ismingiz" required>
+                <input type="tel" id="userPhone" placeholder="Telefon raqamingiz (+998...)" required>
+                <input type="text" id="userAddress" placeholder="Yetkazib berish manzili" required>
+                <button type="submit" class="btn-primary">Buyurtmani rasmiylashtirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kirish (Login va Parol) oynasi (Modal) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content login-box">
+            <span class="close-btn" id="closeLoginModal">&times;</span>
+            <h2>Tizimga kirish</h2>
+            <p class="login-desc">Shaxsiy kabinetga kirish uchun login va parolingizni kiriting</p>
+            
+            <form id="loginForm" class="order-form">
+                <label for="loginInput">Login</label>
+                <input type="text" id="loginInput" placeholder="Loginingizni kiriting" required>
+                
+                <label for="passwordInput">Parol</label>
+                <input type="password" id="passwordInput" placeholder="Parolingizni kiriting" required>
+                
+                <p id="loginError" class="error-msg" style="display: none;"></p>
+                <button type="submit" class="btn-primary">Kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Murojaat uchun bo'limi va Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="contact-section">
+                <h3>Murojaat uchun</h3>
+                <p>Buyurtma va savollar bo‘yicha biz bilan bog‘laning:</p>
+                <div class="phone-list">
+                    <a href="tel:+998888070733" class="phone-link">&#128222; +998 90 880 13 09</a>
+                    <a href="tel:+998509900401" class="phone-link">&#128222; +998 90 000 00 00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreshMarket. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
